@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow" cx="20%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#22c55e" stroke-width="0.5" opacity="0.12"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#0a0a0a"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <!-- Ghost watermark -->
+  <text x="860" y="560" font-size="340" opacity="0.04" font-family="system-ui">👻</text>
+
+  <!-- Branding -->
+  <text x="56" y="72" font-family="system-ui, -apple-system, sans-serif" font-size="16" fill="#22c55e" font-weight="800" letter-spacing="3">JOB SEARCH WRAPPED · 2025</text>
+
+  <!-- Main headline -->
+  <text x="56" y="220" font-family="system-ui, -apple-system, sans-serif" font-size="96" fill="#ffffff" font-weight="900" letter-spacing="-3">Your Job Search,</text>
+  <text x="56" y="340" font-family="system-ui, -apple-system, sans-serif" font-size="96" fill="#22c55e" font-weight="900" letter-spacing="-3">Wrapped.</text>
+
+  <!-- Divider -->
+  <line x1="56" y1="400" x2="600" y2="400" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+
+  <!-- Tagline -->
+  <text x="56" y="450" font-family="system-ui, -apple-system, sans-serif" font-size="24" fill="rgba(255,255,255,0.45)" font-weight="400">The Spotify Wrapped for people who survived rejections,</text>
+  <text x="56" y="486" font-family="system-ui, -apple-system, sans-serif" font-size="24" fill="rgba(255,255,255,0.45)" font-weight="400">ghostings, and sleepless nights.</text>
+
+  <!-- CTA -->
+  <rect x="56" y="530" width="270" height="52" rx="12" fill="#22c55e"/>
+  <text x="191" y="563" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#000000" font-weight="800" text-anchor="middle">Generate Yours Free →</text>
+</svg>

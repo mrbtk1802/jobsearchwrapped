@@ -1,0 +1,257 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: Job Search Wrapped API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: waitlist
+    description: Waitlist operations
+  - name: wrapped
+    description: Wrapped session operations
+  - name: stats
+    description: Stats operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /waitlist:
+    post:
+      operationId: joinWaitlist
+      tags: [waitlist]
+      summary: Join the waitlist
+      description: Save an email to the waitlist
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JoinWaitlistBody"
+      responses:
+        "201":
+          description: Email saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WaitlistEntry"
+        "409":
+          description: Email already exists
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /wrapped:
+    post:
+      operationId: saveWrapped
+      tags: [wrapped]
+      summary: Save a wrapped session
+      description: Saves an anonymous wrapped session and returns its ID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SaveWrappedBody"
+      responses:
+        "201":
+          description: Wrapped session saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WrappedSession"
+
+  /wrapped/{id}:
+    get:
+      operationId: getWrapped
+      tags: [wrapped]
+      summary: Get a wrapped session
+      description: Get a wrapped session by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Wrapped session
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WrappedSession"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /stats:
+    get:
+      operationId: getStats
+      tags: [stats]
+      summary: Get platform stats
+      description: Returns total wraps generated and total waitlist signups
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformStats"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    JoinWaitlistBody:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+      required:
+        - email
+
+    WaitlistEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - email
+        - createdAt
+
+    SaveWrappedBody:
+      type: object
+      properties:
+        totalApplications:
+          type: integer
+        totalInterviews:
+          type: integer
+        totalOffers:
+          type: integer
+        totalGhosts:
+          type: integer
+        totalRejections:
+          type: integer
+        peakWeek:
+          type: string
+          nullable: true
+        peakWeekCount:
+          type: integer
+          nullable: true
+        persona:
+          type: string
+        applicationsPerWeek:
+          type: array
+          items:
+            $ref: "#/components/schemas/WeeklyCount"
+      required:
+        - totalApplications
+        - totalInterviews
+        - totalOffers
+        - totalGhosts
+        - totalRejections
+        - persona
+        - applicationsPerWeek
+
+    WeeklyCount:
+      type: object
+      properties:
+        week:
+          type: string
+        count:
+          type: integer
+      required:
+        - week
+        - count
+
+    WrappedSession:
+      type: object
+      properties:
+        id:
+          type: string
+        totalApplications:
+          type: integer
+        totalInterviews:
+          type: integer
+        totalOffers:
+          type: integer
+        totalGhosts:
+          type: integer
+        totalRejections:
+          type: integer
+        peakWeek:
+          type: string
+          nullable: true
+        peakWeekCount:
+          type: integer
+          nullable: true
+        persona:
+          type: string
+        applicationsPerWeek:
+          type: array
+          items:
+            $ref: "#/components/schemas/WeeklyCount"
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - totalApplications
+        - totalInterviews
+        - totalOffers
+        - totalGhosts
+        - totalRejections
+        - persona
+        - applicationsPerWeek
+        - createdAt
+
+    PlatformStats:
+      type: object
+      properties:
+        totalWraps:
+          type: integer
+        totalWaitlist:
+          type: integer
+      required:
+        - totalWraps
+        - totalWaitlist
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error

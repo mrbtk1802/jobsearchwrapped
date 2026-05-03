@@ -1,0 +1,206 @@
+AUTH FLOW — Add this first, it affects everything
+No login required to use the app. Data lives in localStorage until the magic moment.
+
+After the user generates their Wrapped and sees their results, show a save prompt at the very end of the Wrapped page:
+
+Heading: "Save your Wrapped + get weekly insights"
+Subtext: "We'll send you a weekly digest of your job search progress. No spam. No password."
+Single email input + "Save My Wrapped" button
+On submit: save email + all their localStorage application data to the backend DB, generate a unique UUID link for their Wrapped, send them a magic link email to access it later
+Show success message: "Check your email — your Wrapped link is waiting 📬"
+
+
+Magic link flow (/wrap/:uuid):
+
+User clicks link in email → lands on their saved Wrapped results directly
+No password ever
+
+
+Weekly email digest (use nodemailer or Resend):
+
+Subject: "Week 3 of your job search — here's where you stand 💪"
+Shows: apps this week, total apps, response rate, motivational stat
+Sent every Monday morning
+
+
+All 10 features below should work for both localStorage users AND saved users
+
+
+FEATURE 1 — Roast / Hype Mode Toggle
+Add a toggle button on the Wrapped results page — "Roast Me 🔥" vs "Hype Me 💪"
+Every stat card has two versions of copy that swap when toggled:
+Applied to 47 companies:
+
+Hype: "47 shots taken. Most people never even try."
+Roast: "47 applications. Your Ctrl+C Ctrl+V game is undefeated."
+
+23 ghostings:
+
+Hype: "23 companies weren't ready for you. Their loss, literally."
+Roast: "23 ghosts. You're basically a haunted house for recruiters."
+
+3 final rounds, no offer:
+
+Hype: "You made the final table 3 times. That's elite-level performance."
+Roast: "3 times a bridesmaid. Never the hire. A classic."
+
+Got an offer:
+
+Hype: "You did it. Every rejection led here. This is your moment."
+Roast: "They finally said yes. Took long enough. Go celebrate before they change their mind."
+
+Still searching:
+
+Hype: "Chapter 1 complete. Chapter 2 is loading... and it's going to be good."
+Roast: "Still searching. The plot is still developing. Stay tuned."
+
+Toggle should animate smoothly between the two modes using Framer Motion. Default is Hype Mode.
+
+FEATURE 2 — Badges System
+After the Wrapped results, show a "Your Badges" section with animated badge cards.
+Calculate and award badges based on their actual data:
+
+🔥 "On Fire" — Applied 7 days in a row
+💀 "Battle Hardened" — Survived 60+ days of searching
+🎯 "The Sniper" — Less than 20 apps, 2+ interviews (high precision)
+👻 "Ghost Magnet" — More than 50% of apps ended in ghosting
+🦁 "Never Quit" — Applied even after 10+ consecutive rejections
+⚡ "Speed Runner" — Got an interview within 7 days of first application
+🏆 "The Closer" — Received at least 1 offer
+🧠 "The Strategist" — Applied to 5+ different industries
+💎 "FAANG Hunter" — Applied to Google, Meta, Apple, Amazon, Netflix, or Microsoft
+🌊 "The Grinder" — 10+ applications in a single week
+
+Each badge is a card with: emoji, bold name, short description, and a subtle glow animation when it appears. Locked badges show as greyed out with a lock icon and hint of what's needed to unlock them. Animate each badge appearing one by one with a stagger effect.
+
+FEATURE 3 — Company Tier List
+Add a full page section in Wrapped called "Company Report Card"
+Auto-sort companies into tiers based on how they treated the user:
+
+S Tier — The Good Ones 🟢 — Responded within 7 days AND progressed to interview
+A Tier — Decent 🔵 — Responded but rejected, or took time but still engaged
+B Tier — Meh 🟡 — Applied, got a generic rejection after 2+ weeks
+F Tier — The Ghosts 🔴 — Never responded at all
+
+Display as a visual tier list with company names in each row. Add copy at the top: "Not all companies deserve your energy. Here's who showed up."
+Add a share button specifically for this section — generates an image of just the tier list.
+
+FEATURE 4 — Industry Benchmarking
+Show comparison stats on the Wrapped results page:
+
+"Your 8% response rate is better than 71% of job seekers in Data Engineering"
+"Your average of 3.2 applications per week is above the national average of 2.1"
+"Job seekers in your field typically receive their first interview after 18 applications. You did it in 12."
+
+Use hardcoded benchmark data per industry for now (build a benchmarks JSON file with realistic stats for: Software Engineering, Data Engineering, Product Management, Design, Marketing, Finance, Sales). Show the user's stat vs the benchmark with an animated progress bar comparison. Label clearly: "Based on aggregated Job Search Wrapped data"
+
+FEATURE 5 — Mood Tracker
+Add an optional mood check-in that appears once per week on the /track page:
+
+Prompt: "How are you feeling about your search this week?"
+5 options displayed as large emoji buttons: 😭 Rough → 😤 Frustrated → 😐 Neutral → 💪 Motivated → 🚀 Confident
+Store mood per week in localStorage/DB
+
+In the Wrapped results, show "Your Emotional Arc" section:
+
+A line chart (use Recharts) showing mood over time
+Copy that narrates the arc:
+
+If mood improved: "You started rough and found your fire. That's the real story."
+If mood stayed high: "You kept your head up the entire time. Rare energy."
+If mood dipped then recovered: "Rock bottom has a way of becoming a launching pad."
+
+
+Animate the line drawing itself on scroll
+
+
+FEATURE 6 — The "What If" Calculator
+Add a section in Wrapped called "What If..." with interactive sliders:
+
+"What if you applied 3 more times per week?" → shows projected interviews gained
+"What if your response rate increased by 5%?" → shows projected offers
+"What if you had started 2 weeks earlier?" → shows where you'd be today
+
+Each "What If" shows a before/after stat with an animated number counter. Add a green callout box with an actionable tip based on their weakest stat:
+
+Low response rate → "Try personalizing your first line. Generic openers get ignored."
+Long gaps between apps → "Consistency beats intensity. 3 apps/day beats 20 on Sunday."
+High ghosting → "Follow up once after 7 days. 30% of ghosted apps get rescued by a single email."
+
+
+FEATURE 7 — Anonymous Leaderboard
+Add a page at /leaderboard linked from the navbar.
+Show a live leaderboard of anonymous job search stats from all users:
+
+Most Resilient — highest number of applications before offer
+Fastest Offer — fewest days from first application to offer
+Best Conversion — highest response rate with 20+ applications
+The Grinder — most applications in a single week
+
+Each entry shows: Persona name, key stat, badge earned, time ago — NO names or emails ever shown. Add a banner: "All entries are 100% anonymous. Your name is never shown."
+Update in real time from the backend. Add a "Submit my stats to leaderboard" opt-in checkbox during the email save flow.
+
+FEATURE 8 — Recruiter Red Flag Detector
+Add a section in Wrapped called "Patterns We Noticed 🔍"
+Analyze their application data and surface insights like:
+
+"You apply most on Sundays. Response rates are 34% lower on weekend applications. Try Tuesday–Thursday."
+"You've applied to the same company 3 times. They have a type. Make sure your profile matches their recent hires."
+"Your application volume spikes right after rejections. Emotional applying is real — quality over quantity."
+"70% of your applications were to companies with 1000+ employees. Mid-size companies (100–500) have 2x faster response rates."
+"You haven't followed up on any applications. A single follow-up email recovers 30% of ghosted applications."
+
+Show each insight as a card with: 🚩 icon, bold insight headline, explanation, and a green "Fix It" tip. Only show insights that are actually relevant to their data — skip ones that don't apply.
+
+FEATURE 9 — Timeline Story Mode
+Add a "Your Journey" section in Wrapped showing a horizontal scrolling cinematic timeline.
+Each week of their job search is a "chapter card" showing:
+
+Week number + date range
+Applications sent that week
+Any interviews or offers that week
+Mood that week (if tracked)
+A auto-generated chapter title based on activity:
+
+High volume week → "The Grind"
+First interview → "First Contact"
+Rejection after final round → "So Close"
+Offer week → "The Moment"
+Low activity → "Recharging"
+
+
+
+Horizontal scroll with snap points. Each card animates in as user scrolls. The final card is always the most dramatic — either "The Offer" in gold or "To Be Continued..." in green if still searching.
+
+FEATURE 10 — Weekly Active Mode
+Add a /dashboard page for users who have saved their email.
+This is their home base while actively searching — NOT the Wrapped experience, but a live tracker:
+
+Header: "Week 6 of your search. You've got this."
+This week's stats: apps sent, responses received, interviews scheduled
+A weekly progress ring (circular progress bar) — goal is 5 apps/week by default, user can change it
+Streak tracker — consecutive days with at least 1 application
+Next milestone — "3 more applications until your next badge"
+Weekly insight — one actionable tip that rotates each week
+A mini version of the Wrapped card showing their current persona
+Button: "Generate My Wrapped So Far" → goes to /wrapped with current data
+
+Send a weekly email every Monday with a summary of the previous week pulled from this dashboard.
+
+GOOD FRAMING — Apply this everywhere
+Go through ALL existing copy in the app and update any negative framing to positive framing. Use this as your guide:
+SituationNever sayAlways sayHigh ghosting"X companies ghosted you""X companies weren't ready for you"No offers yet"0 offers received""Chapter 1 complete. Chapter 2 loading..."High volume, low response"Low response rate""You outworked 90% of job seekers"Final round rejection"Rejected at final stage""You made the final table — that's elite"Long search"X days without an offer""X days of showing up. That's character."Few applications"Only X applications""X quality shots — precision over volume"
+Every empty state, every error message, every stat label should follow this tone. The app should feel like a hype man who also happens to be a brilliant career coach.
+
+TECHNICAL NOTES
+
+Do not remove or modify any existing pages, components, or API routes
+Add new routes: /dashboard, /leaderboard, /wrap/:uuid
+All new features must work with existing localStorage data structure
+Use Recharts for all new charts (mood arc, benchmarking bars)
+Use html2canvas for the Company Tier List share image
+Use Resend or Nodemailer for magic link + weekly digest emails
+Add a .env variable RESEND_API_KEY for email (leave placeholder)
+All animations use Framer Motion with stagger effects
+Mobile responsive — every new feature must look great on phone
+Add the /leaderboard and /dashboard links to the existing navbar

@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Job Search Wrapped"
+version = "1.0.0"
+id = "artifacts/job-search-wrapped"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25459
+
+[services.development]
+run = "pnpm --filter @workspace/job-search-wrapped run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/job-search-wrapped", "run", "build" ]
+publicDir = "artifacts/job-search-wrapped/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25459"
+BASE_PATH = "/"
